@@ -530,3 +530,52 @@ $\\color{red}{\text{时间：很快，独立思考。}}$
 Floyd 判圈算法。让另一个指针从头开始走，慢指针从相遇位置开始走，则两个指针相遇时就是环的入口。证明如下：设$`a`$为从链表头节点到环入口的距离；设$`b`$为从环入口沿着$`next`$方向到相遇点的距离；设$`c`$为从相遇点沿着$`next`$方向到环入口的距离。则环的总长度为$`L=b+c`$。慢指针走过的距离是：$`S_{slow}=a+b+mL`$，快指针走过的距离是$`S_{fast}=2S_{slow}`$。又因为快指针一定比慢指针多走$`k`$圈的环，所以$`S_{fast}-S_{slow}=S_{slow}=kL`$，所以$`a+b+mL=kL`$，化简得到$`a=(k-m-1)L+c`$。得证。
 
 $\\color{red}{\text{时间：很快，独立思考。}}$
+
+### 11月21日
+
+#### [3331. 修改后子树的大小](https://leetcode.cn/problems/find-subtree-sizes-after-changes/)
+
+#### [143. 重排链表](https://leetcode.cn/problems/reorder-list/)
+
+#### [144. 二叉树的前序遍历](https://leetcode.cn/problems/binary-tree-preorder-traversal/)
+
+#### [145. 二叉树的后序遍历](https://leetcode.cn/problems/binary-tree-postorder-traversal/)
+
+### 11月22日
+
+#### [2124. 检查是否所有 A 都在 B 之前](https://leetcode.cn/problems/check-if-all-as-appears-before-all-bs/)
+
+#### [146. LRU 缓存](https://leetcode.cn/problems/lru-cache/)
+
+#### [147. 对链表进行插入排序](https://leetcode.cn/problems/insertion-sort-list/)
+
+#### [148. 排序链表](https://leetcode.cn/problems/sort-list/)
+
+### 11月23日
+
+#### [1352. 最后 K 个数的乘积](https://leetcode.cn/problems/product-of-the-last-k-numbers/)
+
+#### [149. 直线上最多的点数](https://leetcode.cn/problems/max-points-on-a-line/)
+
+#### [150. 逆波兰表达式求值](https://leetcode.cn/problems/evaluate-reverse-polish-notation/)
+
+#### [151. 反转字符串中的单词](https://leetcode.cn/problems/reverse-words-in-a-string/)
+
+### 11月24日
+
+#### [3411. 最长乘积等价子数组](https://leetcode.cn/problems/maximum-subarray-with-equal-products/)
+
+#### [152. 乘积最大子数组](https://leetcode.cn/problems/maximum-product-subarray/)
+
+#### [153. 寻找旋转排序数组中的最小值](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/)
+
+#### [154. 寻找旋转排序数组中的最小值 II](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array-ii/)
+
+### 11月25日
+
+#### [3934. 最短唯一子数组](https://leetcode.cn/problems/smallest-unique-subarray/)
+
+### 11月26日
+
+#### [3360. 移除石头游戏](https://leetcode.cn/problems/stone-removal-game/)
+
