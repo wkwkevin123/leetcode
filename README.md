@@ -634,3 +634,9 @@ $\\color{red}{\text{时间：很快，独立思考。}}$
 #### [3360. 移除石头游戏](https://leetcode.cn/problems/stone-removal-game/)
 
 #### [160. 相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/)
+
+### 11月27日
+
+#### [3946. 购买最多物品数目 I](https://leetcode.cn/problems/maximum-number-of-items-from-sale-i/)
+
+#### [162. 寻找峰值](https://leetcode.cn/problems/find-peak-element/)
