@@ -611,15 +611,33 @@ $\\color{red}{\text{时间：很快，独立思考。}}$
 
 #### [150. 逆波兰表达式求值](https://leetcode.cn/problems/evaluate-reverse-polish-notation/)
 
+这道题使用栈来模拟，当遇到数字时直接加入到栈中，当遇到运算符时取出栈顶的两个数进行运算，然后再把结果压入栈中。注意先出栈的数字应该作为减数/除数。最后栈中剩一个数，返回这个数即为结果。
+
+$\\color{red}{\text{时间：很快，独立思考。}}$
+
 #### [151. 反转字符串中的单词](https://leetcode.cn/problems/reverse-words-in-a-string/)
+
+先删除多余空格，然后按照空格分割单词加入到单词列表中，最后反转单词列表即可。其中按照空格分割单词可以使用$`istringstream`$，它能自动按空白字符分割。然后还有一种方法是先删除多余空格，然后反转整个字符串，最后再反转每一个单词。
+
+$\\color{red}{\text{时间：很快，独立思考。}}$
 
 ### 11月24日
 
 #### [3411. 最长乘积等价子数组](https://leetcode.cn/problems/maximum-subarray-with-equal-products/)
 
+当两个数时，$`xy=gcd(x,y)⋅lcm(x,y)`$恒成立。所以$`k=2`$的子数组一定满足要求。考虑质因数分解中的一个质数$`p`$的指数$`E`$。乘积中，$`E=e_1+e_2+ \dots +e_k`$。$`gcd`$中，$`E=min(e_1,e_2,\dots,e_k)`$。$`lcm`$中，$`E=max(e_1,e_2,\dots,e_k)`$，所以对于每个质数$`p`$，都有$`e_1+e_2+ \dots +e_k=min(e_1,e_2,\dots,e_k)+max(e_1,e_2,\dots,e_k)`$。假设已经$`e_i`$已经从小到大排序，那么$`e_1+e_2+ \dots +e_k=e_1+e_k`$，可以知道$`e_1=e_2= \dots =e_{k-1}=0`$。所以子数组中这$`k`$个数必须两两互质。对于两两互质，可以使用滑动窗口。将所有数的乘积乘在一起，如果和当前数的最大公因数不为$`1`$，说明当前数与前面的数不互质，这时就需要移动左端点了。还有一种方法是使用哈希表记录每个质因数出现的个数，如果某个质因数个数超过了两次就需要移动左端点了。
+
+$\\color{red}{\text{时间：推理部分看了一点题解。}}$
+
 #### [152. 乘积最大子数组](https://leetcode.cn/problems/maximum-product-subarray/)
 
+因为会出现负数，负负得正。所以动态规划时，不仅需要记录以$`nums[i]`$结尾的最大乘积，还需要记录以$`nums[i]`$结尾的最小乘积。设$`x=nums[i]`$，因为$`x`$可以单独组成一个子数组，或者时和前面的子数组拼接起来，所以我们有动态转移方程：$`dp_{max}[i]=max(\{dp_{max}[i-1]*x,dp_{min}[i-1]*x,x\})`$，$`dp_{min}[i]=min(\{dp_{max}[i-1]*x,dp_{min}[i-1]*x,x\})`$。还有一种写法是考虑当前数$`x`$是正数还是负数，如果是正数，最大值从最大值转移过来，最小值从最小值转移过来；如果是负数，最大值从最小值转移过来，最小值从最大值转移过来。
+
+$\\color{red}{\text{时间：较快，独立思考}}$
+
 #### [153. 寻找旋转排序数组中的最小值](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/)
+
+
 
 #### [154. 寻找旋转排序数组中的最小值 II](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array-ii/)
 
