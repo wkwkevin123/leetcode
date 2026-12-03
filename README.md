@@ -637,19 +637,41 @@ $\\color{red}{\text{时间：较快，独立思考}}$
 
 #### [153. 寻找旋转排序数组中的最小值](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array/)
 
+这道题是搜索最小值，答案一定存在。可以采用收敛式二分，始终保证搜索区间中至少存在一个最小值，直到区间只剩下一个元素。而[33. 搜索旋转排序数组](https://leetcode.cn/problems/search-in-rotated-sorted-array/)和[81. 搜索旋转排序数组 II](https://leetcode.cn/problems/search-in-rotated-sorted-array-ii/)不同，它们是搜索目标值，答案不一定存在。所以采用的是排除式二分，已经单独判断过$`mid`$是否是答案，所以更新边界时可以排除$`mid`$。这道题二分的时候比较的是$mid$的值和$`right`$的值，如果$`mid`$的值大于$`right`$的值，更新左端点为$`mid+1`$；否则的话，更新右端点为$`mid`$。
 
+$\\color{red}{\text{时间：较快，独立思考}}$
 
 #### [154. 寻找旋转排序数组中的最小值 II](https://leetcode.cn/problems/find-minimum-in-rotated-sorted-array-ii/)
+
+这道题多了重复元素的限制，只需在二分比较时，加上一个判断条件。即如果$`mid`$的值等于$`right`$的值，可以将右端点左移一位。因为如果右端点不是最小值，舍去右端点不会影响答案；如果右端点是最小值，而$`mid`$的值等于$`right`$的值，所以舍去右端点也不会影响答案。
+
+$\\color{red}{\text{时间：较快，独立思考}}$
 
 ### 11月25日
 
 #### [3934. 最短唯一子数组](https://leetcode.cn/problems/smallest-unique-subarray/)
 
+这道题可以二分答案，因为如果子数组$`A`$是唯一的，那么更长的包含$`A`$的子数组也是唯一的。如果子数组$`A`$不是唯一的，那么$`A`$的子数组也不是唯一的。所以题目现在转化为给定子数组长度 $`length`$，判断 $`nums`$ 是否存在长为 $`length`$ 的唯一子数组。可以采用多项式哈希$`hash(nums[0,n-1]) = nums[0] * base^{n-1} + nums[1] * base^{n-2} + ... + nums[n-2] * base + nums[n-1]`$，那么计算$`nums[l,r]`$的哈希值可以返回$`hash(nums[0,r])-hash(nums[0,l-1])*base^{r-l+1}`$。然后多项式哈希可以使用秦九韶算法进行计算。
+
+$\\color{red}{\text{时间：没做出来，看了题解。}}$
+
 #### [155. 最小栈](https://leetcode.cn/problems/min-stack/)
+
+我的想法是栈中存当前数的值和之前所有数的最小值。当遇到$`push`$操作时，如果栈为空，可以直接把$`(value, value)`$压入栈中；如果栈不为空，计算栈顶元素的第二个数和当前元素的较小值，然后把$`(value,minnum)`$压入栈中。遇到$`pop`$操作，直接将栈顶元素弹出。遇到$`top`$操作，返回栈顶元素的第一个数。遇到$`getMin`$操作，返回栈顶元素的第二个数。其实这是一种辅助栈的变体，把辅助栈变成了$`pair<int,int>`$。
+
+$\\color{red}{\text{时间：很快，独立思考。}}$
+
+#### [156. 上下翻转二叉树](https://leetcode.cn/problems/binary-tree-upside-down/)
+
+#### [157. 用 Read4 读取 N 个字符](https://leetcode.cn/problems/read-n-characters-given-read4/)
 
 ### 11月26日
 
 #### [3360. 移除石头游戏](https://leetcode.cn/problems/stone-removal-game/)
+
+#### [158. 用 Read4 读取 N 个字符 II - 多次调用](https://leetcode.cn/problems/read-n-characters-given-read4-ii-call-multiple-times/)
+
+#### [159. 至多包含两个不同字符的最长子串](https://leetcode.cn/problems/longest-substring-with-at-most-two-distinct-characters/)
 
 #### [160. 相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/)
 
@@ -657,4 +679,38 @@ $\\color{red}{\text{时间：较快，独立思考}}$
 
 #### [3946. 购买最多物品数目 I](https://leetcode.cn/problems/maximum-number-of-items-from-sale-i/)
 
+#### [161. 相隔为 1 的编辑距离](https://leetcode.cn/problems/one-edit-distance/)
+
 #### [162. 寻找峰值](https://leetcode.cn/problems/find-peak-element/)
+
+#### [163. 缺失的区间](https://leetcode.cn/problems/missing-ranges/)
+
+### 11月28日
+
+#### [3947. 购买最多物品数目 II](https://leetcode.cn/problems/maximum-number-of-items-from-sale-ii/)
+
+#### [164. 最大间距](https://leetcode.cn/problems/maximum-gap/)
+
+#### [165. 比较版本号](https://leetcode.cn/problems/compare-version-numbers/)
+
+#### [166. 分数到小数](https://leetcode.cn/problems/fraction-to-recurring-decimal/)
+
+### 11月29日
+
+#### [2076. 处理含限制条件的好友请求](https://leetcode.cn/problems/process-restricted-friend-requests/)
+
+#### [167. 两数之和 II - 输入有序数组](https://leetcode.cn/problems/two-sum-ii-input-array-is-sorted/)
+
+#### [168. Excel 表列名称](https://leetcode.cn/problems/excel-sheet-column-title/)
+
+#### [169. 多数元素](https://leetcode.cn/problems/majority-element/)
+
+### 11月30日
+
+#### [1357. 每隔 n 个顾客打折](https://leetcode.cn/problems/apply-discount-every-n-orders/)
+
+#### [170. 两数之和 III - 数据结构设计](https://leetcode.cn/problems/two-sum-iii-data-structure-design/)
+
+#### [171. Excel 表列序号](https://leetcode.cn/problems/excel-sheet-column-number/)
+
+#### [172. 阶乘后的零](https://leetcode.cn/problems/factorial-trailing-zeroes/)
