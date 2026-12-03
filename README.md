@@ -663,17 +663,42 @@ $\\color{red}{\text{时间：很快，独立思考。}}$
 
 #### [156. 上下翻转二叉树](https://leetcode.cn/problems/binary-tree-upside-down/)
 
+这道题有点难理解。主要的关键点是先递归，再调整指针关系。递归前应该先保存下来当前节点的左孩子$`l`$和右孩子$`r`$，并断开当前指针。然后不断向左子树递归，回溯的时候修改$`l \rightarrow left = r`$和$`l \rightarrow right = root`$。还可以用迭代，用一个栈来记录左孩子，然后从最后一个孩子来调整整颗树。至于为什么不能从根节点开始，是因为如果从根节点开始，会修改其左孩子的左指针导致后续无法继续进行下去。
+
+$\\color{red}{\text{时间：想了很久。独立思考。}}$
+
 #### [157. 用 Read4 读取 N 个字符](https://leetcode.cn/problems/read-n-characters-given-read4/)
+
+使用一个变量来记录当前读取了几个数。4个4个读数，如果$`read4`$返回$`0`$说明读完了，可以直接返回已经读了多少个数。如果已经读了大于$`n`$个数了，就返回$`n`$。
+
+
+$\\color{red}{\text{时间：看了题解。}}$
 
 ### 11月26日
 
 #### [3360. 移除石头游戏](https://leetcode.cn/problems/stone-removal-game/)
 
+这道题是简单题，我的做法是计算给定的$`n`$能够玩家操作多少次，如果能操作奇数次，说明$`Alice`$能赢，直接返回$`true`$即可。
+
+$\\color{red}{\text{时间：很快，简单题。}}$
+
 #### [158. 用 Read4 读取 N 个字符 II - 多次调用](https://leetcode.cn/problems/read-n-characters-given-read4-ii-call-multiple-times/)
+
+这道题因为要多次调用，所以需要记录上一次有没有剩余元素。需要一个$`char[4]`$数组和两个变量$`count`$和$`index`$，其中$`count`$表示$`char[4]`$数组中有效字符的数量，$`index`$表示上一次调用到的位置。如果上一次有剩余，说明$`index \lt count`$，先把剩余字符加入到结果中，然后再按照[157. 用 Read4 读取 N 个字符](https://leetcode.cn/problems/read-n-characters-given-read4/)的方法读满$`n`$个字符。
+
+$\\color{red}{\text{时间：看了题解。}}$
 
 #### [159. 至多包含两个不同字符的最长子串](https://leetcode.cn/problems/longest-substring-with-at-most-two-distinct-characters/)
 
+滑动窗口题。使用一个哈希表记录每个字符出现的个数，不断向右滑窗，当哈希表的大小大于$`2`$时，说明不符合题目要求了，就要循环移动左端点，同时删除左端点的出现次数直到重新满足要求。这时记录满足要求时的长度即可。
+
+$\\color{red}{\text{时间：很快，独立思考。}}$
+
 #### [160. 相交链表](https://leetcode.cn/problems/intersection-of-two-linked-lists/)
+
+每次循环，将两个指针各向后走一步，如果遇到空指针了就重新回到另一个指针的头部。如果两条链表相交，那么两个指针会同时指向相交的起始节点处；如果两条链表不相交，那么两个指针都指向空节点。两种情况都是返回两个指针其中之一。
+
+$\\color{red}{\text{时间：很快，独立思考。}}$
 
 ### 11月27日
 
